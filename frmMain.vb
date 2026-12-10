@@ -134,7 +134,7 @@ Public Class frmMain
 
         If col = ColCall Then
             value = value.ToUpper()
-            If value.EndsWith("/M") OrElse value.EndsWith("/P") Then
+            If value.EndsWith("M") OrElse value.EndsWith("P") Then
                 item.SubItems(1).Text = value.Substring(value.Length - 1)
                 value = value.Substring(0, value.Length - 2)
             End If
