@@ -22,8 +22,9 @@ Partial Class frmMain
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
-        Dim ListViewItem2 As ListViewItem = New ListViewItem("")
         grpboxCNET = New GroupBox()
+        btnClear = New Button()
+        btnReconcile = New Button()
         lblLogStationID = New Label()
         txbLogStation = New TextBox()
         lblNetControlID = New Label()
@@ -39,7 +40,7 @@ Partial Class frmMain
         lblNetID = New Label()
         txbCurrentNet = New TextBox()
         btnClose = New Button()
-        brnStart = New Button()
+        btnStart = New Button()
         btnEnd = New Button()
         grpboxType = New GroupBox()
         rbtnSimplex = New RadioButton()
@@ -55,6 +56,7 @@ Partial Class frmMain
         txbTimeEnd = New TextBox()
         lblArrowID = New Label()
         lvLog = New ListView()
+        col_Count = New ColumnHeader()
         col_Mobile = New ColumnHeader()
         col_Call = New ColumnHeader()
         col_QST = New ColumnHeader()
@@ -65,8 +67,6 @@ Partial Class frmMain
         lblCheckin = New Label()
         dteNetLog = New DateTimePicker()
         gbxNetDetails = New GroupBox()
-        col_Count = New ColumnHeader()
-        btnClear = New Button()
         grpboxCNET.SuspendLayout()
         grpboxType.SuspendLayout()
         gbxNetDetails.SuspendLayout()
@@ -75,6 +75,7 @@ Partial Class frmMain
         ' grpboxCNET
         ' 
         grpboxCNET.Controls.Add(btnClear)
+        grpboxCNET.Controls.Add(btnReconcile)
         grpboxCNET.Controls.Add(lblLogStationID)
         grpboxCNET.Controls.Add(txbLogStation)
         grpboxCNET.Controls.Add(lblNetControlID)
@@ -90,7 +91,7 @@ Partial Class frmMain
         grpboxCNET.Controls.Add(lblNetID)
         grpboxCNET.Controls.Add(txbCurrentNet)
         grpboxCNET.Controls.Add(btnClose)
-        grpboxCNET.Controls.Add(brnStart)
+        grpboxCNET.Controls.Add(btnStart)
         grpboxCNET.Controls.Add(btnEnd)
         grpboxCNET.Location = New Point(12, 3)
         grpboxCNET.Name = "grpboxCNET"
@@ -98,6 +99,30 @@ Partial Class frmMain
         grpboxCNET.TabIndex = 0
         grpboxCNET.TabStop = False
         grpboxCNET.Text = "Current Net"
+        ' 
+        ' btnClear
+        ' 
+        btnClear.BackColor = Color.LightSteelBlue
+        btnClear.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        btnClear.ForeColor = SystemColors.ControlText
+        btnClear.Location = New Point(331, 163)
+        btnClear.Name = "btnClear"
+        btnClear.Size = New Size(105, 43)
+        btnClear.TabIndex = 23
+        btnClear.Text = "Clear Form"
+        btnClear.UseVisualStyleBackColor = False
+        ' 
+        ' btnReconcile
+        ' 
+        btnReconcile.BackColor = Color.LightSteelBlue
+        btnReconcile.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        btnReconcile.ForeColor = SystemColors.ControlText
+        btnReconcile.Location = New Point(473, 163)
+        btnReconcile.Name = "btnReconcile"
+        btnReconcile.Size = New Size(105, 43)
+        btnReconcile.TabIndex = 22
+        btnReconcile.Text = "Reconcile Log"
+        btnReconcile.UseVisualStyleBackColor = False
         ' 
         ' lblLogStationID
         ' 
@@ -111,7 +136,7 @@ Partial Class frmMain
         ' txbLogStation
         ' 
         txbLogStation.Font = New Font("Segoe UI", 12F)
-        txbLogStation.Location = New Point(264, 113)
+        txbLogStation.Location = New Point(264, 110)
         txbLogStation.Name = "txbLogStation"
         txbLogStation.Size = New Size(104, 29)
         txbLogStation.TabIndex = 18
@@ -135,8 +160,10 @@ Partial Class frmMain
         ' 
         ' cmbBand
         ' 
+        cmbBand.DropDownStyle = ComboBoxStyle.DropDownList
         cmbBand.Font = New Font("Segoe UI", 12F)
         cmbBand.FormattingEnabled = True
+        cmbBand.Items.AddRange(New Object() {"160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m", "2m", "1.25m", "70cm"})
         cmbBand.Location = New Point(332, 67)
         cmbBand.Name = "cmbBand"
         cmbBand.Size = New Size(77, 29)
@@ -153,8 +180,10 @@ Partial Class frmMain
         ' 
         ' cmbMode
         ' 
+        cmbMode.DropDownStyle = ComboBoxStyle.DropDownList
         cmbMode.Font = New Font("Segoe UI", 12F)
         cmbMode.FormattingEnabled = True
+        cmbMode.Items.AddRange(New Object() {"FM", "SSB", "AM", "CW", "Digital", "DMR", "D-STAR", "Fusion"})
         cmbMode.Location = New Point(201, 67)
         cmbMode.Name = "cmbMode"
         cmbMode.Size = New Size(77, 29)
@@ -222,34 +251,37 @@ Partial Class frmMain
         ' 
         ' btnClose
         ' 
-        btnClose.BackColor = Color.BlueViolet
-        btnClose.ForeColor = SystemColors.ControlLightLight
-        btnClose.Location = New Point(453, 164)
+        btnClose.BackColor = Color.LightSteelBlue
+        btnClose.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        btnClose.ForeColor = SystemColors.ControlText
+        btnClose.Location = New Point(615, 163)
         btnClose.Name = "btnClose"
         btnClose.Size = New Size(105, 43)
-        btnClose.TabIndex = 1
+        btnClose.TabIndex = 24
         btnClose.Text = "Close Form"
         btnClose.UseVisualStyleBackColor = False
         ' 
-        ' brnStart
+        ' btnStart
         ' 
-        brnStart.BackColor = Color.DarkGreen
-        brnStart.ForeColor = SystemColors.ControlLightLight
-        brnStart.Location = New Point(24, 164)
-        brnStart.Name = "brnStart"
-        brnStart.Size = New Size(105, 43)
-        brnStart.TabIndex = 0
-        brnStart.Text = "Start Net"
-        brnStart.UseVisualStyleBackColor = False
+        btnStart.BackColor = Color.LightSteelBlue
+        btnStart.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        btnStart.ForeColor = SystemColors.ControlText
+        btnStart.Location = New Point(47, 163)
+        btnStart.Name = "btnStart"
+        btnStart.Size = New Size(105, 43)
+        btnStart.TabIndex = 20
+        btnStart.Text = "Start Net"
+        btnStart.UseVisualStyleBackColor = False
         ' 
         ' btnEnd
         ' 
-        btnEnd.BackColor = Color.Red
-        btnEnd.ForeColor = SystemColors.ControlLightLight
-        btnEnd.Location = New Point(166, 164)
+        btnEnd.BackColor = Color.LightSteelBlue
+        btnEnd.Font = New Font("Segoe UI", 9F, FontStyle.Bold)
+        btnEnd.ForeColor = SystemColors.ControlText
+        btnEnd.Location = New Point(189, 163)
         btnEnd.Name = "btnEnd"
         btnEnd.Size = New Size(105, 43)
-        btnEnd.TabIndex = 2
+        btnEnd.TabIndex = 21
         btnEnd.Text = "End Net"
         btnEnd.UseVisualStyleBackColor = False
         ' 
@@ -259,9 +291,9 @@ Partial Class frmMain
         grpboxType.Controls.Add(rbtnSimplex)
         grpboxType.Controls.Add(rbtnRepeater)
         grpboxType.ForeColor = SystemColors.ControlLightLight
-        grpboxType.Location = New Point(637, 22)
+        grpboxType.Location = New Point(637, 12)
         grpboxType.Name = "grpboxType"
-        grpboxType.Size = New Size(133, 90)
+        grpboxType.Size = New Size(133, 70)
         grpboxType.TabIndex = 2
         grpboxType.TabStop = False
         grpboxType.Text = "Type"
@@ -269,7 +301,7 @@ Partial Class frmMain
         ' rbtnSimplex
         ' 
         rbtnSimplex.AutoSize = True
-        rbtnSimplex.Location = New Point(12, 58)
+        rbtnSimplex.Location = New Point(12, 44)
         rbtnSimplex.Name = "rbtnSimplex"
         rbtnSimplex.Size = New Size(67, 19)
         rbtnSimplex.TabIndex = 3
@@ -280,7 +312,8 @@ Partial Class frmMain
         ' rbtnRepeater
         ' 
         rbtnRepeater.AutoSize = True
-        rbtnRepeater.Location = New Point(12, 24)
+        rbtnRepeater.Checked = True
+        rbtnRepeater.Location = New Point(12, 20)
         rbtnRepeater.Name = "rbtnRepeater"
         rbtnRepeater.Size = New Size(71, 19)
         rbtnRepeater.TabIndex = 0
@@ -338,8 +371,10 @@ Partial Class frmMain
         txbCheckIns.Font = New Font("Segoe UI", 12F)
         txbCheckIns.Location = New Point(166, 40)
         txbCheckIns.Name = "txbCheckIns"
+        txbCheckIns.ReadOnly = True
         txbCheckIns.Size = New Size(60, 29)
         txbCheckIns.TabIndex = 9
+        txbCheckIns.TabStop = False
         txbCheckIns.TextAlign = HorizontalAlignment.Center
         ' 
         ' txbQST
@@ -347,8 +382,10 @@ Partial Class frmMain
         txbQST.Font = New Font("Segoe UI", 12F)
         txbQST.Location = New Point(268, 40)
         txbQST.Name = "txbQST"
+        txbQST.ReadOnly = True
         txbQST.Size = New Size(52, 29)
         txbQST.TabIndex = 10
+        txbQST.TabStop = False
         txbQST.TextAlign = HorizontalAlignment.Center
         ' 
         ' txbTimeStart
@@ -356,16 +393,20 @@ Partial Class frmMain
         txbTimeStart.Font = New Font("Segoe UI", 12F)
         txbTimeStart.Location = New Point(374, 40)
         txbTimeStart.Name = "txbTimeStart"
+        txbTimeStart.ReadOnly = True
         txbTimeStart.Size = New Size(82, 29)
         txbTimeStart.TabIndex = 11
+        txbTimeStart.TabStop = False
         ' 
         ' txbTimeEnd
         ' 
         txbTimeEnd.Font = New Font("Segoe UI", 12F)
         txbTimeEnd.Location = New Point(510, 40)
         txbTimeEnd.Name = "txbTimeEnd"
+        txbTimeEnd.ReadOnly = True
         txbTimeEnd.Size = New Size(78, 29)
         txbTimeEnd.TabIndex = 12
+        txbTimeEnd.TabStop = False
         ' 
         ' lblArrowID
         ' 
@@ -381,14 +422,18 @@ Partial Class frmMain
         lvLog.Columns.AddRange(New ColumnHeader() {col_Count, col_Mobile, col_Call, col_QST, col_Name, col_City, col_Stat, col_Note})
         lvLog.FullRowSelect = True
         lvLog.GridLines = True
-        lvLog.Items.AddRange(New ListViewItem() {ListViewItem2})
-        lvLog.Location = New Point(12, 390)
+        lvLog.Location = New Point(12, 346)
         lvLog.MultiSelect = False
         lvLog.Name = "lvLog"
-        lvLog.Size = New Size(774, 339)
+        lvLog.Size = New Size(774, 328)
         lvLog.TabIndex = 14
         lvLog.UseCompatibleStateImageBehavior = False
         lvLog.View = View.Details
+        ' 
+        ' col_Count
+        ' 
+        col_Count.Text = "No."
+        col_Count.Width = 40
         ' 
         ' col_Mobile
         ' 
@@ -423,12 +468,12 @@ Partial Class frmMain
         ' col_Note
         ' 
         col_Note.Text = "Notes"
-        col_Note.Width = 250
+        col_Note.Width = 190
         ' 
         ' lblCheckin
         ' 
         lblCheckin.AutoSize = True
-        lblCheckin.Location = New Point(18, 372)
+        lblCheckin.Location = New Point(18, 328)
         lblCheckin.Name = "lblCheckin"
         lblCheckin.Size = New Size(63, 15)
         lblCheckin.TabIndex = 15
@@ -459,39 +504,24 @@ Partial Class frmMain
         gbxNetDetails.Controls.Add(txbQST)
         gbxNetDetails.Location = New Point(12, 232)
         gbxNetDetails.Name = "gbxNetDetails"
-        gbxNetDetails.Size = New Size(776, 132)
+        gbxNetDetails.Size = New Size(776, 90)
         gbxNetDetails.TabIndex = 17
         gbxNetDetails.TabStop = False
         gbxNetDetails.Text = "Net Details"
         ' 
-        ' col_Count
-        ' 
-        col_Count.Text = "No."
-        col_Count.Width = 40
-        ' 
-        ' btnClear
-        ' 
-        btnClear.BackColor = Color.Blue
-        btnClear.ForeColor = SystemColors.ControlLightLight
-        btnClear.Location = New Point(308, 164)
-        btnClear.Name = "btnClear"
-        btnClear.Size = New Size(105, 43)
-        btnClear.TabIndex = 20
-        btnClear.Text = "ClearForm"
-        btnClear.UseVisualStyleBackColor = False
-        ' 
         ' frmMain
         ' 
-        AcceptButton = brnStart
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        CancelButton = btnEnd
-        ClientSize = New Size(800, 741)
+        ClientSize = New Size(800, 684)
         Controls.Add(gbxNetDetails)
         Controls.Add(lblCheckin)
         Controls.Add(lvLog)
         Controls.Add(grpboxCNET)
+        FormBorderStyle = FormBorderStyle.FixedSingle
+        MaximizeBox = False
         Name = "frmMain"
+        StartPosition = FormStartPosition.CenterScreen
         Text = "Net Control Application"
         grpboxCNET.ResumeLayout(False)
         grpboxCNET.PerformLayout()
@@ -506,7 +536,7 @@ Partial Class frmMain
     Friend WithEvents grpboxCNET As GroupBox
     Friend WithEvents btnEnd As Button
     Friend WithEvents btnClose As Button
-    Friend WithEvents brnStart As Button
+    Friend WithEvents btnStart As Button
     Friend WithEvents lblClubID As Label
     Friend WithEvents txbClubName As TextBox
     Friend WithEvents lblNetID As Label
@@ -547,5 +577,6 @@ Partial Class frmMain
     Friend WithEvents gbxNetDetails As GroupBox
     Friend WithEvents col_Count As ColumnHeader
     Friend WithEvents btnClear As Button
+    Friend WithEvents btnReconcile As Button
 
 End Class
